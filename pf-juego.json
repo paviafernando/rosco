@@ -1,0 +1,23 @@
+{
+  "id": "rosco",
+  "name": "Rosco viajero",
+  "emoji": "🚗",
+  "color": "#2fd27a",
+  "group": "Palabras",
+  "order": 18,
+  "desc": "Sale una letra y una categoría: cada uno dice una palabra con la voz. ¡Para el auto!",
+  "tags": [
+    "🎤 Manos libres",
+    "🐾 17 categorías",
+    "💡 Pistas para chicos"
+  ],
+  "url": "https://rosco.vercel.app",
+  "players": {
+    "min": 1,
+    "max": 8
+  },
+  "tv": "/?hub={code}",
+  "pad": "/?c={code}&hub={code}",
+  "solo": "/",
+  "offline": "/"
+}
