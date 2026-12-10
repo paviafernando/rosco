@@ -330,6 +330,10 @@ body.princess #rcLetter{color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="categorias.js"></script>
+<script src="categorias-en.js"></script>
+<script>window.PFL_CFG = { bottom: 10, left: 10 };</script>
+<script src="pf-lang-dict.js"></script>
+<script src="pf-lang.js"></script>
 <script>
 'use strict';
 /* ================= BASE ================= */
@@ -368,9 +372,9 @@ function newProfile(name, av, id) {
 }
 S.roster = S.roster.filter(id => S.profiles[id]);
 
-const CMD_PASS = /\b(PASO|PASAPALABRAS?|NO SE|NI IDEA|SIGUIENTE|NO SE ME OCURRE)\b/;
-const CMD_REPEAT = /\b(REPETI|REPETIR|REPETILO|REPETIME|OTRA VEZ|DE NUEVO|NO ESCUCHE|QUE DIJO)\b/;
-const CMD_PAUSE = /\b(PAUSA|PAUSAR)\b/;
+const CMD_PASS = /\b(PASO|PASAPALABRAS?|NO SE|NI IDEA|SIGUIENTE|NO SE ME OCURRE|PASS|SKIP|NEXT|I DONT KNOW|NO IDEA)\b/;
+const CMD_REPEAT = /\b(REPETI|REPETIR|REPETILO|REPETIME|OTRA VEZ|DE NUEVO|NO ESCUCHE|QUE DIJO|REPEAT|AGAIN|WHAT)\b/;
+const CMD_PAUSE = /\b(PAUSA|PAUSAR|PAUSE)\b/;
 /* ================= CATEGORÍAS Y PALABRAS ================= */
 const LEVELS = {
   facil:   { e: '🐣', name: 'Fácil',   limit: 20, tries: 3, coins: 1, hints: [5, 12], desc: 'pistas' },
@@ -382,7 +386,7 @@ const HARD = new Set(['K', 'Ñ', 'Q', 'W', 'X', 'Y']);
 const ARTICLES = new Set(['UN', 'UNA', 'UNOS', 'UNAS', 'EL', 'LA', 'LOS', 'LAS', 'MI', 'DIGO', 'ES', 'SERIA', 'PUEDE', 'SER', 'YO', 'EH', 'EHH', 'EM', 'MM', 'MMM', 'AH', 'ESTE', 'BUENO', 'AVER', 'A', 'VER', 'O', 'SEA', 'Y', 'QUE', 'PORQUE', 'ESO']);
 const singular = k => k.length > 4 && k.endsWith('ES') ? [k, k.slice(0, -2), k.slice(0, -1)] : k.length > 3 && k.endsWith('S') ? [k, k.slice(0, -1)] : [k];
 const firstLetter = w => { const n = norm(w).replace(/^[^A-ZÑ]+/, ''); return n[0] || ''; };
-const CATS = window.CATEGORIAS.map(c => {
+const buildCats = src => src.map(c => {
   const words = [];
   for (const line of c.palabras.split('\n')) {
     const t = line.trim(); if (!t) continue;
@@ -403,12 +407,28 @@ const CATS = window.CATEGORIAS.map(c => {
   }
   return { ...c, list, idx, aliasKeys: c.alias.split(',').map(a => norm(a.trim())).filter(Boolean) };
 });
-const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const CATS_ES = buildCats(window.CATEGORIAS), CATS_EN = buildCats(window.ROSCO_EN.cats);
+const CAT_ES = Object.fromEntries(CATS_ES.map(c => [c.id, c])), CAT_EN = Object.fromEntries(CATS_EN.map(c => [c.id, c]));
+// La partida se juega en el idioma principal elegido al empezar (palabras, pistas y micrófono);
+// lo que se ve y se dice sigue el botón ES · EN · Los dos en cualquier momento.
+let CATS = CATS_ES, CAT = CAT_ES, ARTS = null, REC_LANG = 'es-AR', GL = 'es';
+function setContentLang(l) { GL = l; CATS = l === 'en' ? CATS_EN : CATS_ES; CAT = l === 'en' ? CAT_EN : CAT_ES; ARTS = l === 'en' ? ARTICLES_EN : ARTICLES; REC_LANG = l === 'en' ? 'en-US' : 'es-AR'; }
+const ARTICLES_EN = new Set(['A', 'AN', 'THE', 'I', 'SAY', 'UM', 'UH', 'UHM', 'ER', 'HMM', 'MM', 'IT', 'IS', 'ITS', 'MY', 'ANSWER', 'MAYBE', 'LIKE', 'OK', 'OKAY', 'WELL', 'SO', 'AND', 'OH', 'AH', 'THINK', 'GUESS']);
+// Frase en castellano con su versión en inglés: pf-lang muestra/dice la que corresponda (o las dos).
+function bi(es, en) { if (en != null && es !== en) { const o = {}; o[es] = en; PFL.add(o); try { for (const p of pads.values()) sendPad(p.id, { t: 'dict', d: o }); } catch {} } return es; }
+const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
+const fES = id => CAT_ES[id].frase, fEN = id => (CAT_EN[id] || CAT_ES[id]).frase;
+// Una palabra en los dos idiomas (sirve con partidas en castellano o en inglés).
+function wPair(show, id) {
+  const k = norm(show);
+  if (GL === 'en') { const es = (window.ROSCO_EN.enToEs || {})[id + '|' + k]; return { es: es ? pretty(es) : show, en: show }; }
+  const e = window.ROSCO_EN.esToEn[id + '|' + k]; return { es: show, en: e ? pretty(e.w) : show };
+}
 const countFor = (cat, L) => cat.list.filter(w => w.L === L).length;
 // Busca la palabra dicha: devuelve {status, word, show}
 function judge(text, cat, L, said) {
   const toks = norm(text).split(/[^A-ZÑ0-9]+/).filter(Boolean);
-  const content = toks.filter(t => !ARTICLES.has(t));
+  const content = toks.filter(t => !(ARTS || ARTICLES).has(t));
   if (!content.length) return { status: 'none' };
   for (let n = 3; n >= 1; n--) {
     for (let i = 0; i + n <= content.length; i++) {
@@ -437,7 +457,18 @@ function judge(text, cat, L, said) {
 const pretty = w => w.charAt(0) + w.slice(1).toLowerCase();
 const syll = w => { const n = norm(w); const m = n.match(/^[^AEIOU]*[AEIOU]+[^AEIOU]?/) || [n.slice(0, 2)]; let s = m[0]; if (s.length < 3 && n.length > 4) s = (n.match(/^[^AEIOU]*[AEIOU]+[^AEIOU]*[AEIOU]+/) || [n.slice(0, 3)])[0]; return s.toLowerCase(); };
 const LETTER_WORDS = { A: 'A', BE: 'B', B: 'B', VE: 'V', UVE: 'V', VE_CORTA: 'V', CE: 'C', SE: 'C', DE: 'D', E: 'E', EFE: 'F', GE: 'G', JE: 'G', HACHE: 'H', ACHE: 'H', I: 'I', JOTA: 'J', HOTA: 'J', KA: 'K', CA: 'K', ELE: 'L', EME: 'M', ENE: 'N', ENIE: 'Ñ', 'EÑE': 'Ñ', O: 'O', PE: 'P', CU: 'Q', QU: 'Q', ERE: 'R', ERRE: 'R', ESE: 'S', TE: 'T', U: 'U', DOBLEVE: 'W', DOBLEU: 'W', EQUIS: 'X', IGRIEGA: 'Y', YE: 'Y', SHE: 'Y', ZETA: 'Z', SETA: 'Z', ZEDA: 'Z' };
+const LETTER_WORDS_EN = { A: 'A', AY: 'A', BE: 'B', BEE: 'B', B: 'B', SEE: 'C', SEA: 'C', C: 'C', DEE: 'D', D: 'D', E: 'E', EF: 'F', F: 'F', GEE: 'G', G: 'G', AITCH: 'H', H: 'H', EYE: 'I', I: 'I', JAY: 'J', J: 'J', KAY: 'K', K: 'K', EL: 'L', ELL: 'L', L: 'L', EM: 'M', M: 'M', EN: 'N', N: 'N', OH: 'O', O: 'O', PEE: 'P', PEA: 'P', P: 'P', CUE: 'Q', QUEUE: 'Q', Q: 'Q', ARE: 'R', R: 'R', ESS: 'S', S: 'S', TEA: 'T', TEE: 'T', T: 'T', YOU: 'U', U: 'U', VEE: 'V', V: 'V', DOUBLEU: 'W', W: 'W', EX: 'X', X: 'X', WHY: 'Y', Y: 'Y', ZEE: 'Z', ZED: 'Z', Z: 'Z' };
 function parseLetter(alts, allowed) {
+  if (GL === 'en') {
+    for (const a of alts) {
+      const toks = norm(a).replace(/\b(THE|LETTER|I|CHOOSE|PICK|WANT|PLEASE|LIKE)\b/g, ' ').split(/[^A-Z]+/).filter(Boolean);
+      if (!toks.length) continue;
+      let L = LETTER_WORDS_EN[toks[0] + (toks[1] || '')] || LETTER_WORDS_EN[toks[0]] || (toks[0].length === 1 ? toks[0] : null);
+      if (!L && toks[0].length >= 3) L = toks[0][0];
+      if (L && allowed.includes(L)) return L;
+    }
+    return null;
+  }
   for (const a of alts) {
     const n = norm(a).replace(/\b(LA|LETRA|CON|ELIJO|QUIERO|LE|POR FAVOR|LA DE|ME GUSTA)\b/g, ' ').trim();
     const toks = n.split(/[^A-ZÑ]+/).filter(Boolean);
@@ -494,7 +525,7 @@ function sayThen(text, cb, rate) {
     u.lang = v?.lang || 'es-AR'; u.rate = rate || S.prefs.rate || 1; u.pitch = 1.05;
     u.onend = fin; u.onerror = fin;
     speechSynthesis.speak(u);
-    setTimeout(fin, 2500 + text.length * 95 / (u.rate || 1)); // respaldo si el navegador no avisa el final
+    setTimeout(fin, (2500 + text.length * 95 / (u.rate || 1)) * (PFL.lang === 'both' && PFL.en(text) ? 2.2 : 1)); // respaldo si el navegador no avisa el final
   } catch { setTimeout(fin, 800); }
 }
 const say = t => sayThen(t, null);
@@ -519,9 +550,9 @@ let rec = null, recWant = false, recFails = 0, recHandler = null, recOnStop = nu
 function recStart(handler) {
   if (!SR) return false;
   recHandler = handler; recWant = true;
-  if (rec) return true;
+  if (rec) { rec.lang = REC_LANG; return true; }
   const r = new SR(); rec = r;
-  r.lang = 'es-AR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 5;
+  r.lang = REC_LANG; r.interimResults = true; r.continuous = false; r.maxAlternatives = 5;
   r.onresult = e => {
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const res = e.results[i];
@@ -667,7 +698,7 @@ const MODES = {
   comer:  { e: '🐊', name: 'Comesegundos', desc: 'Todos arrancan con 40. El más rápido le come el promedio a los que no pudieron (o al más lento). Sin segundos, afuera.', start: 40, min: 2 },
 };
 const ROUNDS = [[5, '🚗 5 rondas'], [10, '🚙 10 rondas'], [20, '🚌 20 rondas']];
-S.cats ||= CATS.filter(c => c.chicos).map(c => c.id);
+S.cats ||= CATS_ES.filter(c => c.chicos).map(c => c.id);
 S.cats = S.cats.filter(id => CAT[id]); if (!S.cats.length) S.cats = ['animales', 'frutas', 'colores'];
 S.pick ||= 'azar'; S.rounds ||= 10; S.hard ??= false;
 function renderSetup() {
@@ -695,6 +726,7 @@ async function startMatch() {
   const ps = allPlayers();
   if (!ps.length) { toast('Elegí quién juega 👆'); stack = []; show('start', false); return; }
   ps.forEach(p => { if (!S.profiles[p.id]) newProfile(p.name, p.av, p.id); });
+  setContentLang(PFL.main());
   const mode = ps.length < 2 && S.mode === 'comer' ? 'sumar' : S.mode;
   const letters = ALPHA.filter(L => S.hard || !HARD.has(L)).filter(L => S.cats.some(id => countFor(CAT[id], L) >= 2));
   G = { mode, letters, results: {}, round: 0, rounds: Math.min(S.rounds, letters.length), cats: S.cats.slice(), pick: S.pick, listen: SR ? S.listen : 'mano', over: false, paused: false, catUse: {},
@@ -746,7 +778,7 @@ function startRound(L, cat) {
   broadcastState();
   G.next = nextTurn;
   SFX.coin();
-  sayThen(`¡${c.frase.charAt(0).toUpperCase() + c.frase.slice(1)} con la ${LN[L]}!`, () => later(nextTurn, 300));
+  sayThen(bi(`¡${cap1(fES(c.id))} con la ${LN[L]}!`, `${cap1(fEN(c.id))} with the letter ${L}!`), () => later(nextTurn, 300));
 }
 /* --- elegir letra y categoría --- */
 function chooseLetter() {
@@ -758,7 +790,7 @@ function chooseLetter() {
   sendPad(p.id, { t: 'choose', kind: 'letter', options: rem.map(L => ({ v: L, t: L })) });
   sayThen(`${p.name}, elegí la letra.`, () => {
     if (!G || G.letter || G.paused) return;
-    if (G.listen === 'voz' && !p.phone) { SFX.listen(); recStart((alts, fin) => { const L = parseLetter(alts, rem); if (L) gotLetter(L); else if (fin) { const n = parseLetter(alts, G.letters); if (n) say(`La ${LN[n]} ya salió. Elegí otra.`); } }); }
+    if (G.listen === 'voz' && !p.phone) { SFX.listen(); recStart((alts, fin) => { const L = parseLetter(alts, rem); if (L) gotLetter(L); else if (fin) { const n = parseLetter(alts, G.letters); if (n) say(bi(`La ${LN[n]} ya salió. Elegí otra.`, `The letter ${n} is already used. Pick another one.`)); } }); }
     clearTimeout(chooseT); chooseT = setTimeout(() => { if (G && !G.letter && !G.paused) gotLetter(pick(rem), true); }, FAST ? 50 : 15000);
   });
 }
@@ -769,7 +801,7 @@ function gotLetter(L, auto) {
   sendPad(G.chooser.id, { t: 'chosen' });
   const opts = feasibleCats(L).filter((v, i, a) => a.indexOf(v) === i);
   if (opts.length <= 1) { G.letter = null; return startRound(L, opts[0] || G.cats[0]); }
-  sayThen(auto ? `Salió la ${LN[L]}.` : `La ${LN[L]}.`, () => chooseCat(L, opts));
+  sayThen(auto ? bi(`Salió la ${LN[L]}.`, `It's the letter ${L}.`) : bi(`La ${LN[L]}.`, `The letter ${L}.`), () => chooseCat(L, opts));
 }
 function chooseCat(L, opts) {
   const p = G.chooser;
@@ -778,8 +810,8 @@ function chooseCat(L, opts) {
     <div class="chgrid cats">${opts.map(id => `<button data-nav data-chc="${id}">${CAT[id].emoji} ${esc(CAT[id].nombre)}</button>`).join('')}</div>
     <div class="row"><button class="pill" data-nav data-act="chRandomCat">🎲 Que salga al azar</button></div>`);
   sendPad(p.id, { t: 'choose', kind: 'cat', options: opts.map(id => ({ v: id, t: CAT[id].emoji + ' ' + CAT[id].nombre })) });
-  const names = opts.slice(0, 6).map(id => CAT[id].nombre.toLowerCase()).join(', ');
-  sayThen(`${p.name}, elegí la categoría: ${names}.`, () => {
+  const names = opts.slice(0, 6).map(id => CAT_ES[id].nombre.toLowerCase()).join(', '), namesEn = opts.slice(0, 6).map(id => (CAT_EN[id] || CAT_ES[id]).nombre.toLowerCase()).join(', ');
+  sayThen(bi(`${p.name}, elegí la categoría: ${names}.`, `${p.name}, pick the category: ${namesEn}.`), () => {
     if (!G || G.cat || G.paused) return;
     if (G.listen === 'voz' && !p.phone) { SFX.listen(); recStart(alts => { const c = parseCat(alts, opts); if (c) gotCat(c); }); }
     clearTimeout(chooseT); chooseT = setTimeout(() => { if (G && !G.cat && !G.paused) gotCat(pick(opts)); }, FAST ? 50 : 15000);
@@ -801,7 +833,7 @@ function nextTurn() {
   const limit = G.mode === 'restar' ? Math.min(lv.limit, p.bank) : lv.limit;
   T = { p, limit, tries: lv.tries, elapsed: 0, start: 0, run: false, done: false, speaking: true, hints: 0, hintWord: null };
   renderTurn(); renderPlayers();
-  sendPad(p.id, { t: 'turn', letter: `Con la ${G.letter}`, clue: c.nombre, emoji: c.emoji, limit, tries: lv.tries, said: G.said.map(s => s.word) });
+  sendPad(p.id, { t: 'turn', rl: REC_LANG, letter: `Con la ${G.letter}`, clue: c.nombre, emoji: c.emoji, limit, tries: lv.tries, said: G.said.map(s => s.word) });
   broadcastState();
   sayThen(`${p.name}: ${c.frase} con la ${LN[G.letter]}.`, beginListen);
 }
@@ -849,6 +881,14 @@ function giveHint() {
     if (!T.hintWord) { T.hints = 9; return; }
     text = T.hintWord.clue || `Empieza con ${syll(T.hintWord.show)}…`;
   } else text = `Empieza con ${syll(T.hintWord.show)}…`;
+  { // la misma pista en el otro idioma (para "Los dos" y para comparar)
+    const hw = T.hintWord, st = /^Empieza con (.+)$/.exec(text), id = G.cat;
+    let es = text, en = text;
+    if (st) { en = `It starts with ${st[1]}`; }
+    else if (GL === 'en') { const esw = (window.ROSCO_EN.enToEs || {})[id + '|' + norm(hw.show)], ew = esw && CAT_ES[id].idx.get(key(esw)); es = ew && ew.clue ? ew.clue : text; }
+    else { const e = window.ROSCO_EN.esToEn[id + '|' + norm(hw.show)]; en = e ? e.clue : text; }
+    text = bi(es, en); bi(`Pista: ${es}`, `Hint: ${en}`); bi('💡 ' + es, '💡 ' + en);
+  }
   T.hints++;
   T.elapsed = elapsed(); T.run = false; T.speaking = true; recStop();
   if (T.p.phone) sendPad(T.p.id, { t: 'hint', text: '💡 ' + text });
@@ -872,7 +912,7 @@ function heard(alts, isFinal, fromId) {
     if (CMD_PASS.test(n)) return endTurn('pass');
     if (CMD_PAUSE.test(n)) return act('pause');
     if (CMD_REPEAT.test(n)) return repeatClue();
-    if (/\b(PISTA|AYUDA|AYUDAME)\b/.test(n)) return giveHint();
+    if (/\b(PISTA|AYUDA|AYUDAME|HINT|HELP|CLUE)\b/.test(n)) return giveHint();
   }
   if (!isFinal) return;
   const r = res.find(r => r.status === 'unknown') || res.find(r => r.status === 'dup') || res.find(r => r.status === 'letter');
@@ -895,7 +935,7 @@ function repeatClue() {
   T.speaking = true; recStop();
   if (T.p.phone) sendPad(T.p.id, { t: 'hold' });
   $('#cMic').className = ''; $('#cMic').textContent = '🗣️';
-  sayThen(`${CAT[G.cat].frase} con la ${LN[G.letter]}.`, () => { if (!T || T.done) return; T.speaking = false; if (T.run) { SFX.listen(); listenNow(); } else beginListen(); });
+  sayThen(bi(`${cap1(fES(G.cat))} con la ${LN[G.letter]}.`, `${cap1(fEN(G.cat))}, with the letter ${G.letter}.`), () => { if (!T || T.done) return; T.speaking = false; if (T.run) { SFX.listen(); listenNow(); } else beginListen(); });
 }
 function endTurn(kind, word, why) {
   if (!T || T.done) return;
@@ -911,21 +951,24 @@ function endTurn(kind, word, why) {
   sendPad(p.id, { t: 'end', ok, answer: word?.show || '', time: t });
   $('#hint').textContent = '';
   let msg;
-  if (ok) { SFX.ok(); feed('✅ ' + fmt(t) + ' s', 'var(--ok)'); $('#heard').innerHTML = '<span class="v">✅ ' + esc(word?.show || '¡Bien!') + '</span> · ' + fmt(t) + ' segundos'; msg = (word?.show ? word.show + '. ' : '') + pick(['¡Bien!', '¡Muy bien!', '¡Excelente!', '¡Sí!', '¡Genial!']) + ` ${fmt(t)} segundos.`; vib(40); }
+  let msgEn = null;
+  if (ok) { SFX.ok(); feed('✅ ' + fmt(t) + ' s', 'var(--ok)'); const wp = word?.show ? wPair(word.show, G.cat) : null; if (wp) bi(wp.es, wp.en); $('#heard').innerHTML = '<span class="v">✅ ' + esc(word?.show || '¡Bien!') + '</span> · ' + fmt(t) + ' segundos'; const pr = pick([['¡Bien!', 'Good!'], ['¡Muy bien!', 'Very good!'], ['¡Excelente!', 'Excellent!'], ['¡Sí!', 'Yes!'], ['¡Genial!', 'Great!']]); msg = (wp ? wp.es + '. ' : '') + pr[0] + ` ${fmt(t)} segundos.`; msgEn = (wp ? wp.en + '. ' : '') + pr[1] + ` ${fmt(t)} seconds.`; vib(40); }
   else if (kind === 'pass') { SFX.key(); feed('⏭️ Paso'); $('#heard').innerHTML = '⏭️ Pasó'; msg = 'Paso.'; }
   else if (kind === 'time') { SFX.time(); feed('⏰ ¡Tiempo!', 'var(--bad)'); $('#heard').innerHTML = '⏰ ¡Tiempo!'; msg = '¡Tiempo!'; }
   else { feed('❌', 'var(--bad)'); $('#heard').innerHTML = '❌ ' + esc(why || 'No vale'); msg = (why || 'No vale') + '.'; }
-  if (!ok && G.listen === 'voz' && kind !== 'pass') { const ex = CAT[G.cat].list.find(w => w.L === G.letter && !G.said.some(s => s.key === w.key)); if (ex && LEVELS[p.lvl].hints.length) msg += ` Podías decir ${ex.show.toLowerCase()}.`; }
+  if (!ok) msgEn = (PFL.en(msg.replace(/\.$/, '')) || msg.replace(/\.$/, '')) + '.';
+  if (!ok && G.listen === 'voz' && kind !== 'pass') { const ex = CAT[G.cat].list.find(w => w.L === G.letter && !G.said.some(s => s.key === w.key)); if (ex && LEVELS[p.lvl].hints.length) { const wp = wPair(ex.show, G.cat); msg += ` Podías decir ${wp.es.toLowerCase()}.`; msgEn += ` You could say ${wp.en.toLowerCase()}.`; } }
   $('#cMic').className = ''; $('#cMic').textContent = ok ? '✅' : kind === 'pass' ? '⏭️' : '❌';
-  if (G.mode === 'restar' && p.bank <= 0.05) { p.alive = false; msg += G.players.length > 1 ? ` ${p.name} se quedó sin segundos.` : ' ¡Se acabó el reloj!'; }
+  if (G.mode === 'restar' && p.bank <= 0.05) { p.alive = false; msg += G.players.length > 1 ? ` ${p.name} se quedó sin segundos.` : ' ¡Se acabó el reloj!'; if (msgEn != null) msgEn += G.players.length > 1 ? ` ${p.name} ran out of seconds.` : ' The clock ran out!'; }
+  if (msgEn != null) bi(msg, msgEn);
   broadcastState();
   G.next = nextTurn;
   if (ok && word?.maybe && G.players.length > 1) {
     // palabra que no está en la lista: los demás la pueden anular diciendo "no vale"
-    msg = `${word.show}. ¿Vale? Si no vale, digan no vale.`;
+    msg = bi(`${word.show}. ¿Vale? Si no vale, digan no vale.`, `${word.show}. Does it count? If not, say "no way".`);
     $('#bNoVale').classList.remove('hidden'); G.challenge = entry;
     sayThen(msg, () => {
-      if (G.listen === 'voz') recStart(alts => { if (alts.some(a => /\bNO VALE\b|\bNO EXISTE\b|\bESO NO\b|\bANULADA?\b/.test(norm(a)))) noVale(); });
+      if (G.listen === 'voz') recStart(alts => { if (alts.some(a => /\bNO VALE\b|\bNO EXISTE\b|\bESO NO\b|\bANULADA?\b|\bNO WAY\b|\bDOESN.?T COUNT\b|\bNOT VALID\b/.test(norm(a)))) noVale(); });
       later(() => { recStop(); $('#bNoVale').classList.add('hidden'); G.challenge = null; nextTurn(); }, 3500);
     });
     return;
@@ -1169,7 +1212,8 @@ document.addEventListener('keydown', e => {
 /* ================= RED: TELE ================= */
 const pads = new Map();
 let peer = null, code = null;
-function goHub() { for (const p of pads.values()) try { p.conn.send({ t: 'home' }); } catch {} setTimeout(() => location.href = HUB_URL + '/?tv', 250); }
+function goHub() { for (const p of pads.values()) try { p.conn.send({ t: 'home' }); } catch {} setTimeout(() => location.href = PFL.u(HUB_URL + '/?tv'), 250); }
+PFL.on(l => { for (const p of pads.values()) try { p.conn.open && p.conn.send({ t: 'lang', lang: l }); } catch {} });
 function sendPad(id, m) { const p = pads.get(id); try { p?.conn?.open && p.conn.send(m); } catch {} }
 let bT = null;
 function broadcastState() {
@@ -1214,17 +1258,18 @@ function onPad(conn, d) {
     if (!prev && allPlayers().length >= MAX_PLAYERS && !G?.players.some(p => p.id === id)) { conn.send({ t: 'full' }); return; }
     pads.set(id, { id, name: String(d.name || 'Jugador').slice(0, 12), av: String(d.av || '🙂').slice(0, 4), conn, ready: true });
     newProfile(pads.get(id).name, pads.get(id).av, id); save();
-    conn.send({ t: 'welcome', id });
+    conn.send({ t: 'welcome', id, lang: PFL.lang });
     if (!prev) { toast(`📱 ${esc(d.av)} ${esc(d.name)} se sumó`); SFX.coin(); }
     const gp = G?.players.find(p => p.id === id);
     if (gp) gp.phone = true;
     refreshPlayersUI();
-    if (T && !T.done && T.p.id === id) { const c = CAT[G.cat]; sendPad(id, { t: 'turn', letter: `Con la ${G.letter}`, clue: c.nombre, emoji: c.emoji, limit: T.limit, tries: T.tries, said: G.said.map(s => s.word) }); if (T.run) sendPad(id, { t: 'listen', left: Math.max(0, T.limit - elapsed()) }); }
+    if (T && !T.done && T.p.id === id) { const c = CAT[G.cat]; sendPad(id, { t: 'turn', rl: REC_LANG, letter: `Con la ${G.letter}`, clue: c.nombre, emoji: c.emoji, limit: T.limit, tries: T.tries, said: G.said.map(s => s.word) }); if (T.run) sendPad(id, { t: 'listen', left: Math.max(0, T.limit - elapsed()) }); }
     return;
   }
   const p = [...pads.values()].find(x => x.conn === conn); if (!p) return;
   switch (d.t) {
     case 'heard': if (Array.isArray(d.alts)) heard(d.alts.map(String).slice(0, 6), !!d.final, p.id); break;
+    case 'lang': PFL.set(d.lang); break;
     case 'pass': if (T && !T.done && T.p.id === p.id && T.run) endTurn('pass'); break;
     case 'repeat': if (T && T.p.id === p.id) repeatClue(); break;
     case 'hint': if (T && T.p.id === p.id && T.run && !T.speaking && LEVELS[T.p.lvl].hints.length) giveHint(); break;
@@ -1241,11 +1286,12 @@ function startPad(c0) {
   $('#pad').classList.remove('hidden');
   if (HUB) $('#pHub').classList.remove('hidden');
   $('#pad header').appendChild($('#fsBtn'));
-  const goHubPad = () => location.href = HUB_URL + '/?j=' + HUB;
+  const goHubPad = () => location.href = PFL.u(HUB_URL + '/?j=' + HUB);
   let pid = localStorage.getItem('rosco-pid'); if (!pid) { pid = Math.random().toString(36).slice(2, 10); localStorage.setItem('rosco-pid', pid); }
   const me = { name: QS.get('pn') || localStorage.getItem('rosco-name') || '', av: QS.get('pa') || localStorage.getItem('rosco-av') || '' };
   let conn = null, st = {}, connected = false, tries = 0, turn = null, listening = false, tEnd = 0, tT = null, choose = null;
   const send = m => { try { conn?.open && conn.send(m); } catch {} };
+  PFL.on((l, silent) => { if (!silent) send({ t: 'lang', lang: l }); });
   const render = () => {
     $('#pAv').textContent = me.av || '🙂'; $('#pName').textContent = me.name || 'Jugador';
     $('#pBank').textContent = st.inGame && st.bank !== '' ? '⏱ ' + st.bank + ' s' : '';
@@ -1307,7 +1353,9 @@ function startPad(c0) {
       else if (m.t === 'choose') { choose = m; render(); vib([60, 40, 60]); }
       else if (m.t === 'chosen') { choose = null; render(); }
       else if (m.t === 'hint') { $('#pHeard').textContent = m.text; }
-      else if (m.t === 'turn') { stopListen(); choose = null; turn = m; $('#pHeard').textContent = m.said?.length ? 'Ya dijeron: ' + m.said.join(', ') : ''; $('#pTime').textContent = Math.ceil(m.limit); vib([60, 40, 60]); render(); }
+      else if (m.t === 'dict') PFL.add(m.d);
+      else if (m.t === 'lang' || (m.t === 'welcome' && m.lang)) PFL.set(m.lang, true);
+      else if (m.t === 'turn') { if (m.rl) REC_LANG = m.rl; stopListen(); choose = null; turn = m; $('#pHeard').textContent = m.said?.length ? 'Ya dijeron: ' + m.said.join(', ') : ''; $('#pTime').textContent = Math.ceil(m.limit); vib([60, 40, 60]); render(); }
       else if (m.t === 'listen') { if (!turn) return; listening = true; tEnd = Date.now() + (m.left ?? turn.limit) * 1000; clearInterval(tT); tT = setInterval(() => { $('#pTime').textContent = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000)); }, 200); padListen(); render(); }
       else if (m.t === 'hold') { stopListen(); }
       else if (m.t === 'heard') { $('#pHeard').textContent = m.text; }

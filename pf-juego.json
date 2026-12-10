@@ -9,7 +9,8 @@
   "tags": [
     "🎤 Manos libres",
     "🐾 17 categorías",
-    "💡 Pistas para chicos"
+    "💡 Pistas para chicos",
+    "🌐 Español / English"
   ],
   "url": "https://rosco-ruddy.vercel.app",
   "players": {
@@ -19,5 +20,13 @@
   "tv": "/?hub={code}",
   "pad": "/?c={code}&hub={code}",
   "solo": "/",
-  "offline": "/"
+  "offline": "/",
+  "name_en": "Road Trip Rosco",
+  "desc_en": "A letter and a category come up: everyone says a word out loud. In Spanish or English, great for the car!",
+  "tags_en": [
+    "🎤 Hands-free",
+    "🐾 17 categories",
+    "💡 Hints for kids",
+    "🌐 Español / English"
+  ]
 }
