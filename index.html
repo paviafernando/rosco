@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
 button:focus-visible,.focus{outline:5px solid var(--accent);outline-offset:3px}
 .hidden{display:none!important}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:3vmin;overflow:auto}
+.screen{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:3vmin;overflow:auto}
 h1{margin:0;font-size:min(10vmin,64px);letter-spacing:.5px;text-align:center}
 h2{margin:0;font-size:min(6vmin,40px);text-align:center}
 .sub{margin:0;color:var(--soft);font-size:min(3.4vmin,22px);text-align:center}
@@ -109,8 +109,8 @@ body.pad #fsBtn{position:static}
 .rl.won{background:var(--wc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rl.none{background:var(--bad);color:#fff;opacity:.8}
 .rl .mini{position:absolute;right:-.35em;bottom:-.35em;font-size:.55em;background:#fff;border-radius:50%;width:1.35em;height:1.35em;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-#cen{position:absolute;inset:19%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vmin;text-align:center}
-#cenRing{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#cen{position:absolute;top:19%;right:19%;bottom:19%;left:19%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vmin;text-align:center}
+#cenRing{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
 #cenRing circle{fill:none;stroke-width:6}
 #cenRing .bg{stroke:var(--panel)}
 #cenRing .fg{stroke:var(--ok);stroke-linecap:round;transition:stroke .3s}
@@ -135,12 +135,12 @@ body.pad #fsBtn{position:static}
 #gact .pill{font-size:min(3.6vmin,21px);padding:.55em 1em}
 #gact .ok{background:var(--ok);color:#fff}
 #gact .no{background:var(--bad);color:#fff}
-#reveal{position:absolute;inset:auto 0 0;text-align:center}
+#reveal{position:absolute;top:auto;right:0;bottom:0;left:0;text-align:center}
 .feed{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);font-size:min(10vmin,72px);font-weight:900;z-index:30;opacity:0;pointer-events:none;text-align:center;text-shadow:0 4px 16px rgba(0,0,0,.35)}
 .feed.show{animation:feed 1.6s ease-out forwards}
 @keyframes feed{15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 /* overlay */
-.ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:3vmin;background:rgba(20,10,58,.86);backdrop-filter:blur(6px);overflow:auto}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:3vmin;background:rgba(20,10,58,.86);backdrop-filter:blur(6px);overflow:auto}
 .res-e{font-size:min(16vmin,120px);line-height:1;animation:bounce .8s ease-in-out infinite alternate}
 @keyframes bounce{to{transform:translateY(-12px) scale(1.06)}}
 .rtab{display:flex;flex-direction:column;gap:1vmin;width:min(640px,94vw)}
@@ -163,7 +163,7 @@ body.pad #fsBtn{position:static}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 /* mando */
 body.pad{overflow:auto}
-#pad{position:fixed;inset:0;display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+#pad{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 #pad header{display:flex;align-items:center;gap:10px}
 #pad header .me{flex:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
 #pad header .av{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px}
