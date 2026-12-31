@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#1b2a4a">
 <title>Rosco viajero</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/icon-192.png">
 <style>
 :root{--bg1:#1f3b6b;--bg2:#0f1a33;--panel:rgba(255,255,255,.1);--panelS:#22345e;--ink:#fff;--soft:rgba(255,255,255,.72);--accent:#ffc94d;--accent2:#3fa7ff;--ok:#2fd27a;--bad:#ff5d6c;--pend:rgba(255,255,255,.16)}
 body.princess{--bg1:#ffd3e8;--bg2:#e7c6ff;--panel:rgba(255,255,255,.55);--panelS:#fff0f7;--ink:#6b2257;--soft:rgba(107,34,87,.72);--accent:#ff5c9a;--accent2:#b06ae0;--ok:#ff5c9a;--pend:rgba(255,255,255,.7)}
@@ -29,7 +30,7 @@ h2{margin:0;font-size:min(6vmin,40px);text-align:center}
 .big{font-size:min(5vmin,34px);font-weight:800;padding:.55em 1.7em;border-radius:999px;background:var(--accent);color:#3a2300;box-shadow:0 .25em 0 rgba(0,0,0,.2);transition:transform .1s}
 body.princess .big{color:#fff}
 .big:active{transform:translateY(3px)}
-.big.off{opacity:.55}
+
 .row{display:flex;flex-wrap:wrap;gap:1.4vmin;justify-content:center;align-items:center}
 .pill{padding:.6em 1.1em;border-radius:999px;background:var(--panel);font-size:min(3.4vmin,20px);font-weight:700;display:inline-flex;align-items:center;gap:.4em}
 .pill.on{background:var(--accent);color:#3a2300}
@@ -78,7 +79,7 @@ body.pad #fsBtn{position:static}
 .mode .tx{display:flex;flex-direction:column;align-items:center;gap:.4vmin}
 .mode b{font-size:min(4.2vmin,26px)}
 .mode small{color:var(--soft);text-align:inherit;line-height:1.25}
-.mode.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.mode.on{border-color:var(--accent);background:rgba(255,159,28,.3)}
 .mode.dis{opacity:.4}
 @media (max-aspect-ratio:1/1){.modes{grid-template-columns:1fr;gap:1.2vmin}.mode{flex-direction:row;text-align:left;padding:1.4vmin 2vmin}.mode .tx{align-items:flex-start}.mode .e{font-size:min(11vmin,48px)}}
 .lvls{display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;width:min(1000px,96vw)}
@@ -93,7 +94,7 @@ body.pad #fsBtn{position:static}
 .gp{display:flex;align-items:center;gap:.45em;padding:.25em .8em .25em .3em;border-radius:999px;background:var(--panel);font-weight:800;font-size:min(2.9vmin,18px);white-space:nowrap;transition:transform .3s,background .3s;border:3px solid var(--pc);flex:none}
 .gp .av{width:1.9em;height:1.9em;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.15em}
 .gp .sc{font-variant-numeric:tabular-nums}
-.gp.turn{transform:scale(1.1);background:color-mix(in srgb,var(--pc) 45%,transparent)}
+.gp.turn{transform:scale(1.1);background:var(--pc)}
 .gp.turn .av{animation:bob 1s ease-in-out infinite}
 .gp.out{opacity:.35;filter:grayscale(1)}
 .gp.flash{animation:flash .9s}
@@ -104,7 +105,7 @@ body.pad #fsBtn{position:static}
 @media (min-aspect-ratio:5/4){#ring{--D:min(48vw,72vh)}}
 .rl{position:absolute;left:50%;top:50%;transform:var(--tr);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:calc(var(--s)*.56);background:var(--pend);color:var(--ink);transition:background .4s,transform .4s;box-shadow:inset 0 -.12em 0 rgba(0,0,0,.18)}
 .rl.cur{background:var(--accent);color:#3a2300;transform:var(--tr) scale(1.28);animation:pul 1s ease-in-out infinite;z-index:2}
-@keyframes pul{50%{box-shadow:0 0 0 .25em color-mix(in srgb,var(--accent) 45%,transparent)}}
+@keyframes pul{50%{box-shadow:0 0 0 .25em rgba(255,159,28,.45)}}
 .rl.won{background:var(--wc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .rl.none{background:var(--bad);color:#fff;opacity:.8}
 .rl .mini{position:absolute;right:-.35em;bottom:-.35em;font-size:.55em;background:#fff;border-radius:50%;width:1.35em;height:1.35em;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -139,7 +140,7 @@ body.pad #fsBtn{position:static}
 .feed.show{animation:feed 1.6s ease-out forwards}
 @keyframes feed{15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 /* overlay */
-.ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:3vmin;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(6px);overflow:auto}
+.ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vmin;padding:3vmin;background:rgba(20,10,58,.86);backdrop-filter:blur(6px);overflow:auto}
 .res-e{font-size:min(16vmin,120px);line-height:1;animation:bounce .8s ease-in-out infinite alternate}
 @keyframes bounce{to{transform:translateY(-12px) scale(1.06)}}
 .rtab{display:flex;flex-direction:column;gap:1vmin;width:min(640px,94vw)}
@@ -147,7 +148,7 @@ body.pad #fsBtn{position:static}
 .rr .av{width:2em;height:2em;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.2em;flex:none}
 .rr .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rr .t{font-variant-numeric:tabular-nums}
-.rr.win{background:color-mix(in srgb,var(--ok) 35%,transparent);box-shadow:0 0 0 3px var(--ok)}
+.rr.win{background:rgba(54,208,122,.35);box-shadow:0 0 0 3px var(--ok)}
 .prize{font-size:min(6vmin,42px);font-weight:900;color:var(--accent);text-align:center}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:2vmin}
 .pod{display:flex;flex-direction:column;align-items:center;gap:.6vmin;font-weight:800;font-size:min(3vmin,20px)}
@@ -200,19 +201,109 @@ body.princess #rcLetter{color:#fff}
 #rcCat small{font-size:min(3vmin,18px);color:var(--soft);font-weight:700}
 #saidList{display:flex;flex-wrap:wrap;gap:.8vmin;justify-content:center;max-width:96%}
 .sw{padding:.25em .7em;border-radius:999px;background:var(--panel);font-weight:800;font-size:min(3.2vmin,19px)}
-.sw.ok{background:color-mix(in srgb,var(--ok) 35%,transparent)}
+.sw.ok{background:rgba(54,208,122,.35)}
 #hint{min-height:1.3em;font-size:min(4vmin,26px);font-weight:800;color:var(--accent);text-align:center;max-width:96%}
 #bNoVale{background:var(--bad);color:#fff}
 .spin{animation:spin .12s linear infinite}
 @keyframes spin{50%{transform:scale(.9) rotate(8deg)}}
 </style>
+<link rel="stylesheet" href="piel/piel.css">
+<style>
+/* propio de Rosco viajero sobre la piel común */
+.screen{z-index:2;padding-top:calc(env(safe-area-inset-top) + 62px);padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.screen>*{flex-shrink:0}
+#start,#newp,#opts{justify-content:flex-start}
+#start>#logo1,#newp>:first-child,#opts>:first-child{margin-top:auto}
+#start>#joinBox,#newp>#editExtra,#opts>:last-child{margin-bottom:auto}
+#start.sinqr>.row:last-of-type{margin-bottom:auto}
+.titulo{width:min(60vw,36vh,360px)}
+.titulo+.titulo{margin-top:-12px;width:min(68vw,41vh,410px);animation-delay:-1.4s}
+#start h1{position:absolute;height:0;overflow:hidden;opacity:0}
+.ib{width:46px;height:46px;font-size:27px}
+.corner{top:calc(env(safe-area-inset-top) + 10px)}
+.corner.r{right:66px}
+#fsBtn{top:calc(env(safe-area-inset-top) + 10px);right:10px}
+.fe{width:1em;height:1em;object-fit:contain;vertical-align:-.12em;display:inline-block}
+/* configurar */
+.mode{font-size:clamp(13px,2.5vmin,18px)}
+.mode b{font-size:clamp(19px,3.6vmin,28px)}
+.pill{font-size:clamp(15px,2.6vmin,20px)}
+.lv{background:var(--p1);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);font-size:clamp(15px,2.6vmin,20px);font-weight:700}
+.secT{color:#fff;font-size:clamp(16px,2.8vmin,22px)}
+.cchips .pill{font-size:clamp(14px,2.4vmin,18px)}
+/* partida: el micro familiar viaja abajo y cada uno mira por su ventanilla */
+#game{padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px)}
+#gtop{padding-right:58px}
+#gplayers{padding:12px 6px 8px}
+.gp{background:var(--carta);border:3px solid var(--pc);font-size:clamp(14px,2.5vmin,19px);font-weight:700}
+.gp.turn{background:var(--pc);border-color:#fff;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+#ring:before{content:"";position:absolute;top:-1.5%;left:-1.5%;width:103%;height:103%;border-radius:50%;background:rgba(30,18,80,.82);border:4px solid var(--linea);box-shadow:0 12px 34px rgba(10,4,40,.4)}
+.rl{font-family:var(--ttl);font-weight:400;padding-top:.1em;background:#43309c;border:2px solid var(--tinta);color:#fff}
+.rl.cur{background:#ffd23f;color:#2b1600}
+.rl.won{border-color:#fff}
+.rl.none{background:#8d3350;opacity:.85}
+#cAv{border:4px solid var(--pc,var(--accent));box-shadow:none}
+#cName,#cTime,#cLetter{font-family:var(--ttl);font-weight:400}
+#cTime{text-shadow:0 3px 0 var(--tinta)}
+#roundCard{background:var(--carta);border:3px solid var(--linea);box-shadow:0 10px 30px rgba(10,4,40,.4)}
+#rcLetter{font-family:var(--ttl);font-weight:400;padding-top:.1em;background:linear-gradient(#ffb938,#ff9f1c);border:4px solid var(--tinta);color:#fff;text-shadow:0 .05em 0 var(--tinta)}
+body.princess #rcLetter{background:linear-gradient(#ff93cf,#ff5fb2)}
+#rcCat b{font-family:var(--ttl);font-weight:400;letter-spacing:.02em}
+#hint:not(:empty),#heard:not(:empty){background:var(--carta);border-radius:14px;padding:.25em .8em;color:#fff}
+#hint:not(:empty){color:#ffd23f}
+.sw{background:var(--carta);border:2px solid var(--linea);font-weight:700}
+.sw.ok{background:rgba(20,110,66,.92)}
+#gact .ok{background:linear-gradient(#52e08d,#23b563)}
+#gact .no,#bNoVale{background:linear-gradient(#ff8080,#ee4040)}
+.feed{font-family:var(--ttl);font-weight:400;text-shadow:0 4px 0 var(--tinta),0 0 22px rgba(10,4,40,.7);color:#fff}
+.chgrid button{background:linear-gradient(#5a45c4,#3c2a94);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta),inset 0 2px 0 rgba(255,255,255,.25);font-family:var(--ttl);font-weight:400;padding-top:.12em}
+.chgrid.cats button{font-family:var(--fx);font-weight:700}
+.prize{font-family:var(--ttl);font-weight:400;text-shadow:0 3px 0 var(--tinta)}
+.rr.win{background:rgba(24,130,78,.9)!important}
+.pod .blk{font-family:var(--ttl)}
+@media (max-aspect-ratio:115/100){
+  #game{padding-bottom:0}
+  #ring{--D:min(72vw,35.5vh)}
+  #stage{justify-content:flex-start;gap:9px;padding-top:4px}
+  #side{gap:5px}
+  #rcLetter{width:62px;border-radius:18px;font-size:44px}
+  #rcCat{flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 8px;max-width:64vw}
+  #rcCat .e{font-size:40px}#rcCat b{font-size:22px}#rcCat small{font-size:15px;width:100%}
+  #roundCard{padding:7px 14px 7px 8px;gap:12px;border-radius:22px}
+  #hint,#heard{font-size:17px;min-height:0}#tries{font-size:17px;min-height:0}
+  #gact{gap:7px}#gact .pill{font-size:15px;padding:.45em .8em}
+  .sw{font-size:14px}
+}
+@media (min-aspect-ratio:115/100){
+  #stage{flex-direction:row;gap:3vw;align-items:flex-start;padding-top:.6vh}
+  #ring{--D:min(44vw,74vh)}
+  #side{max-width:46vw;gap:1.3vh}
+  .titulo{width:25vh}.titulo+.titulo{width:29vh}
+  .whoBox{width:min(860px,60vw)}#start{gap:1.6vh}
+  .wb{width:clamp(74px,12.5vmin,118px)}.wb .av{width:clamp(58px,10.5vmin,96px);font-size:clamp(36px,6.4vmin,58px)}
+  #gact{flex-wrap:nowrap;gap:.7vw}#gact .pill{font-size:clamp(12px,1.38vw,22px);padding:.55em .75em;white-space:nowrap}
+}
+@media (min-aspect-ratio:115/100) and (max-height:800px){#start>.sub{display:none}#joinBox{padding:7px 14px}#joinBox .qr{width:13vh;height:13vh}#start{padding-top:calc(env(safe-area-inset-top) + 46px)}}
+@media (min-aspect-ratio:115/100) and (max-height:480px){
+  #start>.titulo{position:absolute;margin:0;top:calc(env(safe-area-inset-top) + 8px);width:17vw;left:30vw}#start>.titulo+.titulo{left:48vw;width:20vw;top:calc(env(safe-area-inset-top) + 8px)}#start>.whoBox{margin-top:auto;padding:6px 12px}
+  #ring{--D:67vh}#stage{padding-top:0}#roundCard{padding:5px 14px 5px 6px}#rcLetter{width:54px;font-size:38px;border-radius:16px}#rcCat{gap:0}#rcCat .e{font-size:30px}#rcCat b{font-size:20px}#rcCat small{font-size:13px}#gact{flex-wrap:nowrap;gap:5px}#gact .pill{font-size:12.5px;padding:.4em .55em;white-space:nowrap}#hint,#heard{font-size:15px;min-height:0}#tries{font-size:14px;min-height:0}#side{gap:4px}
+}
+body.jugando #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 66px)}
+/* celu como control */
+#pad{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:2}
+#pStatus{background:var(--carta);border:3px solid var(--linea)}
+#pStatus.turn{background:#ff9f1c;border-color:var(--tinta);color:#2b1300}
+#pLetter,#pTime{font-family:var(--ttl);font-weight:400;text-shadow:0 3px 0 var(--tinta)}
+body.pad #pfl-bar{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important}
+</style>
 </head>
 <body>
+<div id="velo"></div>
 <!-- ============ INICIO ============ -->
-<section class="screen" id="start">
+<section class="screen sinqr" id="start">
   <div class="corner l"><button class="ib hidden hubBtn" data-nav data-act="hub" title="Todos los juegos">🏠</button></div>
   <div class="corner r"><button class="ib" data-nav data-act="opts" title="Opciones">⚙️</button></div>
-  <div class="logo">🚗</div>
+  <img class="titulo" id="logo1" alt=""><img class="titulo" id="logo2" alt="">
   <h1>Rosco viajero</h1>
   <p class="sub">Sale una letra y una categoría: ¡cada uno dice una palabra, con la voz!</p>
   <div class="whoBox">
@@ -331,7 +422,10 @@ body.princess #rcLetter{color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="categorias.js"></script>
 <script src="categorias-en.js"></script>
-<script>window.PFL_CFG = { bottom: 10, left: 10 };</script>
+<script src="piel/arte.js"></script>
+<script src="piel/voz.js"></script>
+<script src="piel/piel.js"></script>
+<script>window.PFL_CFG = { top: 10, left: 10 };</script>
 <script src="pf-lang-dict.js"></script>
 <script src="pf-lang.js"></script>
 <script>
@@ -485,26 +579,28 @@ function parseCat(alts, ids) {
   return null;
 }
 /* ================= SONIDO Y VOZ ================= */
-let AC = null;
-function ac() { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {} return AC; }
-function tone(f, d = .12, type = 'triangle', v = .14, when = 0) {
-  if (!S.prefs.sfx || !ac()) return;
-  const t = AC.currentTime + when, o = AC.createOscillator(), g = AC.createGain();
-  o.type = type; o.frequency.setValueAtTime(f, t);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .03);
-}
+PIEL.efectos = ['tecla','escucha','acierto','error','tic','tiempo','moneda','come','gana','aplauso','confeti','ruleta','sale','sube','turno','bocina'];
+PIEL.sfxOn = () => S.prefs.sfx; PIEL.musOn = () => S.prefs.music !== false; PIEL.volMus = .26;
+const ac = () => PIEL.ac(), T_ = PIEL.toca;
 const SFX = {
-  key: () => tone(520, .06, 'sine', .08),
-  listen: () => { tone(880, .09, 'sine', .12); tone(1175, .12, 'sine', .12, .09); },
-  ok: () => [660, 880, 1175].forEach((f, i) => tone(f, .14, 'triangle', .15, i * .08)),
-  bad: () => { tone(220, .18, 'sawtooth', .07); tone(160, .25, 'sawtooth', .06, .1); },
-  tick: () => tone(1400, .04, 'square', .04),
-  time: () => [500, 400, 300].forEach((f, i) => tone(f, .18, 'square', .06, i * .12)),
-  coin: () => { tone(988, .07, 'square', .06); tone(1319, .12, 'square', .06, .07); },
-  eat: () => [300, 240, 520].forEach((f, i) => tone(f, .1, 'square', .08, i * .07)),
-  win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, .16, 'square', .07, i * .11)),
+  key: () => T_('tecla', .5),
+  listen: () => T_('escucha', .6),
+  ok: () => { T_('acierto', .6); V.turbo = 1.6; },
+  bad: () => { T_('error', .5); V.golpe = 1; },
+  tick: () => T_('tic', .4),
+  time: () => T_('tiempo', .5),
+  coin: () => T_('moneda', .45),
+  eat: () => T_('come', .6),
+  spin: () => T_('ruleta', .5),
+  out: () => T_('sale', .55),
+  win: () => { T_('gana', .7); T_('confeti', .4, 1, .2); T_('aplauso', .45, 1, .4); },
 };
+// La música suena en los menús; en la partida no, para que el micrófono escuche bien
+const musica = () => PIEL.musica(G && !G.over ? null : G && G.listen === 'voz' ? null : 'ruta');
+// Dibujo 3D de un emoji (si falta el archivo, queda el emoji común)
+const EH = e => [...String(e)].map(c => c.codePointAt(0).toString(16)).filter(x => x !== 'fe0f').join('-');
+const EM = e => `<img class="fe" src="piel/e/${EH(e)}.webp" alt="${esc(e)}" onerror="this.outerHTML=this.alt">`;
+const ponE = (el, e) => { if (el.dataset.e !== e) { el.dataset.e = e; el.innerHTML = e ? EM(e) : ''; } };
 let voices = [];
 function bestVoice() {
   voices = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang));
@@ -578,12 +674,55 @@ async function askMic() {
   try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); return true; } catch { return false; }
 }
 
+let G = null, T = null; // partida y turno
+/* ================= ESCENARIO: el micro familiar en la ruta ================= */
+// Cada jugador va en una ventanilla (la del que le toca se ilumina), Huesito maneja y en los lugares libres viaja la familia.
+const V = { d: 0, vel: 0, turbo: 0, golpe: 0, sale: 0, r: 0, humo: [], salto: {} };
+let escAct = '';
+function escenario() {
+  document.body.classList.toggle('jugando', cur === 'game'); if (HUB) document.body.classList.add('conhub');
+  if (cur === 'setup') PIEL.precarga((PFL.lang === 'both' ? ['es', 'en'] : [PFL.main() === 'en' ? 'en' : 'es']).map(l => l + '-base'));
+  $('#velo').className = cur === 'game' ? 'nada' : cur === 'start' ? 'suave' : '';
+  const l = PFL.main() === 'en' ? 'en' : 'es', src = `piel/img/ros1_${l}.webp`; if ($('#logo1') && $('#logo1').getAttribute('src') !== src) { $('#logo1').src = src; $('#logo2').src = `piel/img/ros2_${l}.webp`; }
+  if (!escAct) { escAct = 'x'; PIEL.escena({ bg: 'cielo', ancla: 0, despues: viaje }); }
+}
+PFL.on(() => escenario());
+const quieto = () => !!G && (G.paused || (G.over && V.d > 0));
+function tira(x, nom, y, h, d, W) { const im = PIEL.img('piel/img/' + nom + '.webp'); if (!PIEL.listo(im)) return; const w = h * im.naturalWidth / im.naturalHeight; for (let X = -((d % w) + w) % w; X < W; X += w) x.drawImage(im, X, y, w + 1, h); }
+const FAMILIA = [['nene', 0], ['papa', 1], ['granjero', 2], ['princesa', 3], ['lobo', 4], ['mama', 5], ['nena', 6], ['oveja', 7]];
+function viaje(x, W, H, t, dt) {
+  const v = H > W * .87, jug = cur === 'game', A = ARTE_PIEL.micro, hb = v ? Math.min(H * (jug ? .185 : .19), W * .5) : H * (jug ? .345 : .3), wb = hb * A.w / A.h, hr = v ? H * .15 : H * .25, yr = H - hr, suelo = yr + hr * (v ? .62 : .6), u = hb / 7.9;
+  if (V.turbo > 0) V.turbo -= dt; if (V.golpe > 0) V.golpe = Math.max(0, V.golpe - dt * 2.4);
+  const meta = quieto() ? 0 : (jug ? 5.2 : 3.6) + (V.turbo > 0 ? 7 : 0); V.vel += (meta - V.vel) * Math.min(1, dt * 1.8); V.d += V.vel * dt; V.r += V.vel * dt / (A.rr * wb / u);
+  const hm = v ? H * .2 : H * .4; tira(x, 'medio', yr - hm + hm * .06, hm, V.d * u * .45, W); tira(x, 'ruta', yr, hr, V.d * u, W);
+  // dónde va el micro: en la partida a la derecha (tele) o en el medio (celu); en el menú pasea de punta a punta
+  V.x = V.x == null ? .2 : V.x; const cx = jug ? (v ? .56 : .745) : .5 + (v ? Math.sin(t / 9000) * .1 : Math.tanh(3 * Math.sin(t / 11000)) * .375); V.x += (cx - V.x) * Math.min(1, dt * 1.2);
+  const bob = Math.sin(t / 95) * hb * .0035 * Math.min(1, V.vel / 3) + Math.sin(t / 620) * hb * .004, X = V.x * W - wb / 2 + (V.golpe ? Math.sin(t / 28) * V.golpe * hb * .02 : 0), Y = suelo - A.piso * hb + bob;
+  x.fillStyle = 'rgba(15,8,35,.34)'; x.beginPath(); x.ellipse(X + wb / 2, suelo + hb * .012, wb * .47, hb * .035, 0, 0, 7); x.fill();
+  if (V.vel > 1 && Math.random() < dt * (V.turbo > 0 ? 26 : 7)) V.humo.push({ x: X + wb * .04, y: suelo - hb * .07, r: hb * .018, l: 1 });
+  V.humo = V.humo.filter(p => (p.l -= dt * .9) > 0); for (const p of V.humo) { p.x -= (V.vel * u * .5 + 12) * dt; p.y -= hb * .06 * dt; p.r += hb * .05 * dt; x.fillStyle = `rgba(255,255,255,${.5 * p.l})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }
+  const im = PIEL.img(`piel/img/${S.prefs.theme === 'princess' ? 'micro_pr' : 'micro'}.webp`); if (!PIEL.listo(im)) return; x.drawImage(im, X, Y, wb, hb);
+  const ru = PIEL.img('piel/img/rueda.webp'), rr = A.rr * wb; if (PIEL.listo(ru)) for (const [a, b] of A.ruedas) { x.save(); x.translate(X + a * wb, Y + b * hb - bob); x.rotate(V.r); x.drawImage(ru, -rr, -rr, rr * 2, rr * 2); x.restore(); }
+  // ventanillas: arriba 5 y abajo 3
+  const VT = A.alto.concat(A.bajo), R = A.rad * wb * .985, ps = G ? G.players : cur === 'start' || cur === 'setup' ? allPlayers() : [], orden = [4, 3, 2, 1, 0, 7, 6, 5], usadas = {};
+  ps.forEach((p, i) => { const k = orden[i]; if (k == null) return; usadas[k] = 1; const [a, b] = VT[k], turno = !!(T && !T.done && T.p.id === p.id), cxv = X + a * wb, cyv = Y + b * hb, fuera = G && !p.alive;
+    x.save(); x.beginPath(); x.arc(cxv, cyv, R, 0, 7); x.fillStyle = turno ? '#ffd23f' : p.color || PCOL[i % PCOL.length]; x.fill(); x.clip(); x.globalAlpha = fuera ? .35 : 1;
+    const e = PIEL.img(`piel/e/${EH(p.av)}.webp`), s = R * (turno ? 1.72 : 1.5), by = turno ? -Math.abs(Math.sin(t / 170)) * R * .22 : Math.sin(t / 420 + i) * R * .05; if (PIEL.listo(e)) x.drawImage(e, cxv - s / 2, cyv - s / 2 + by + R * .08, s, s); x.restore();
+    if (turno) { x.strokeStyle = '#fff'; x.lineWidth = R * .16; x.beginPath(); x.arc(cxv, cyv, R * (1.06 + .05 * Math.sin(t / 150)), 0, 7); x.stroke(); } });
+  FAMILIA.forEach(([q, k], i) => { if (usadas[k]) return; const [a, b] = VT[k]; cabeza(x, q, X + a * wb, Y + b * hb, R, t, i); });
+  { const [a, b] = A.chofer, w2 = wb * .078, h2 = hb * .083, X2 = X + a * wb, Y2 = Y + b * hb; x.save(); x.beginPath(); x.rect(X2 - w2, Y2 - h2, w2 * 2, h2 * 2); x.clip(); const al = h2 * 3.3; PIEL.cuadro('huesito', V.vel > 1 ? 'w' : 'i', Math.floor(t / 240), x, X2 - w2 * .3, Y2 + al * .62, al, false); x.restore(); }
+}
+// tamaño de cada cabeza y a qué altura del cuerpo está (los chicos son más cabezones)
+const CAB = { papa: [3.5, .74], mama: [3.4, .74], nena: [2.75, .67], nene: [2.75, .66], princesa: [2.75, .66], granjero: [3.3, .72], oveja: [2.9, .66], lobo: [2.9, .68] };
+function cabeza(x, q, X, Y, R, t, i) { const c = CAB[q] || CAB.papa, al = R * c[0], fl = i % 3 === 2; x.save(); x.beginPath(); x.arc(X, Y, R, 0, 7); x.clip(); PIEL.cuadro(q, 'i', Math.floor(t / 520 + i), x, X + (fl ? 1 : -1) * R * .12, Y + al * c[1] + Math.sin(t / 480 + i * 2) * R * .05, al, fl); x.restore(); }
+PIEL.zona = () => !$('#ov').classList.contains('hidden') ? $('#ov') : $('#' + cur);
+
 /* ================= NAVEGACIÓN ================= */
 let cur = 'start', stack = [];
 function show(id, push = true) {
   if (push && cur !== id) stack.push(cur);
   $$('.screen').forEach(s => s.classList.toggle('hidden', s.id !== id));
-  cur = id;
+  cur = id; escenario(); musica();
   ({ start: renderStart, setup: renderSetup, opts: renderOpts })[id]?.();
   setTimeout(() => { const f = $('#' + id + ' .big, #' + id + ' [data-nav]'); if (f && !document.activeElement?.closest('#' + id)) f.focus({ preventScroll: true }); }, 30);
   broadcastState();
@@ -633,9 +772,10 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ================= OPCIONES ================= */
 function applyPrefs() {
+  setTimeout(escenario, 0);
   document.body.classList.toggle('princess', S.prefs.theme === 'princess');
-  document.body.classList.toggle('night', S.prefs.night);
-  document.querySelector('meta[name=theme-color]').content = S.prefs.theme === 'princess' && !S.prefs.night ? '#ffd3e8' : '#1b2a4a';
+  document.body.classList.toggle('night', !!S.prefs.night);
+  document.querySelector('meta[name=theme-color]').content = S.prefs.theme === 'princess' ? '#5d1f78' : '#1a1044';
 }
 function renderOpts() {
   const o = S.prefs;
@@ -643,13 +783,14 @@ function renderOpts() {
     ['theme', o.theme === 'princess' ? '👑 Modo princesa' : '🌟 Modo normal', true],
     ['night', o.night ? '🌙 Noche: sí' : '☀️ Noche: no', o.night],
     ['sfx', o.sfx ? '🔊 Efectos' : '🔇 Efectos', o.sfx],
+    ['music', o.music !== false ? '🎵 Música' : '🔇 Música', o.music !== false],
     ['voice', o.voice ? '🗣️ Voz que lee' : '🤐 Voz que lee', o.voice],
   ].map(([k, t, on]) => `<button class="pill${on ? ' on' : ''}" data-nav data-opt="${k}">${t}</button>`).join('');
   const vs = 'speechSynthesis' in window ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)) : [];
   const cv = vs.length ? bestVoice() : null;
   $('#voiceRow').innerHTML = `<span class="sub">Velocidad:</span>` + [[.85, '🐢 Lenta'], [1, '🙂 Normal'], [1.15, '🐇 Rápida']].map(([r, t]) => `<button class="pill${(o.rate || 1) === r ? ' on' : ''}" data-nav data-rate="${r}">${t}</button>`).join('') +
     (vs.length > 1 ? `<button class="pill" data-nav data-act="nextVoice">🔀 Cambiar voz</button>` : '');
-  $('#voiceInfo').textContent = cv ? 'Voz: ' + cv.name : 'speechSynthesis' in window ? 'Voz del sistema' : 'Este navegador no puede hablar';
+  $('#voiceInfo').textContent = cv ? 'Voz grabada · los nombres los dice: ' + cv.name : 'speechSynthesis' in window ? 'Voz del sistema' : 'Este navegador no puede hablar';
 }
 
 /* ================= INICIO / JUGADORES ================= */
@@ -719,7 +860,7 @@ function renderSetup() {
 }
 
 /* ================= PARTIDA ================= */
-let G = null, T = null, tickT = null, flowT = null, chooseT = null;
+G = null; T = null; let tickT = null, flowT = null, chooseT = null;
 const FAST = QS.has('fast'); // solo para pruebas automáticas
 const later = (fn, ms) => { clearTimeout(flowT); flowT = setTimeout(fn, FAST ? 30 : ms); };
 async function startMatch() {
@@ -733,6 +874,9 @@ async function startMatch() {
         players: ps.map((p, i) => ({ id: p.id, name: p.name, av: p.av, phone: !!p.phone, lvl: S.profiles[p.id].lvl || 'facil', color: PCOL[i % PCOL.length], bank: MODES[mode].start, alive: true, right: 0, wrong: 0, coins: 0, won: 0 })) };
   if (G.listen === 'voz' && G.players.some(p => !p.phone)) await askMic();
   keepAwake(true);
+  PIEL.sesion(G.listen === 'voz' ? 'play-and-record' : 'playback');
+  { const ls = PFL.lang === 'both' ? ['es', 'en'] : [PFL.main() === 'en' ? 'en' : 'es']; PIEL.precarga(ls.flatMap(l => ['base'].concat(G.cats).map(c => l + '-' + c)).filter(p => (window.VOZ_PACKS || []).includes(p))); }
+  V.sale = 1; T_('bocina', .4);
   show('game', false); stack = ['start'];
   renderRing(); renderPlayers();
   const intro = { sumar: 'Sumamos segundos', restar: 'El reloj baja', comer: 'Comesegundos' }[mode];
@@ -764,12 +908,13 @@ function randomRound() {
   spinThen(L, cat);
 }
 function spinThen(L, cat) {
-  SFX.key(); let i = 0;
+  SFX.spin(); let i = 0;
   $('#rcLetter').classList.add('spin');
-  const iv = setInterval(() => { $('#rcLetter').textContent = pick(G.letters); if (i++ % 3 === 0) SFX.tick(); }, 70);
+  const iv = setInterval(() => { if (G) $('#rcLetter').textContent = pick(G.letters); }, 70);
   setTimeout(() => { clearInterval(iv); $('#rcLetter').classList.remove('spin'); startRound(L, cat); }, FAST ? 20 : 1100);
 }
 function startRound(L, cat) {
+  if (!G) return;
   G.letter = L; G.cat = cat; G.catUse[cat] = (G.catUse[cat] || 0) + 1;
   const c = CAT[cat], al = alive(), start = al.indexOf(G.chooser);
   G.queue = al.slice(start).concat(al.slice(0, start));
@@ -777,7 +922,7 @@ function startRound(L, cat) {
   hideOv();
   broadcastState();
   G.next = nextTurn;
-  SFX.coin();
+  SFX.out();
   sayThen(bi(`¡${cap1(fES(c.id))} con la ${LN[L]}!`, `${cap1(fEN(c.id))} with the letter ${L}!`), () => later(nextTurn, 300));
 }
 /* --- elegir letra y categoría --- */
@@ -835,7 +980,7 @@ function nextTurn() {
   renderTurn(); renderPlayers();
   sendPad(p.id, { t: 'turn', rl: REC_LANG, letter: `Con la ${G.letter}`, clue: c.nombre, emoji: c.emoji, limit, tries: lv.tries, said: G.said.map(s => s.word) });
   broadcastState();
-  sayThen(`${p.name}: ${c.frase} con la ${LN[G.letter]}.`, beginListen);
+  sayThen(bi(`${p.name}: ${fES(c.id)} con la ${LN[G.letter]}.`, `${p.name}: ${fEN(c.id)} with the letter ${G.letter}.`), beginListen);
 }
 function beginListen() {
   if (!T || T.done || G.paused) return;
@@ -1027,7 +1172,7 @@ function finishRound() {
 }
 function endMatch() {
   if (!G || G.over) return;
-  G.over = true; T = null; clearInterval(tickT); clearTimeout(chooseT); recStop();
+  G.over = true; T = null; clearInterval(tickT); clearTimeout(chooseT); recStop(); musica(); if (G.listen !== 'voz') PIEL.sesion('playback');
   const rank = G.players.slice().sort((a, b) => (b.alive - a.alive) || b.bank - a.bank || b.right - a.right);
   const multi = rank.length > 1, champ = rank[0];
   for (const p of G.players) {
@@ -1043,9 +1188,9 @@ function endMatch() {
   const cls = p => 'p' + (rank.indexOf(p) + 1);
   const rest = rank.slice(3).map(p => `<div class="rr"><span class="av">${esc(p.av)}</span><span class="n">${esc(p.name)}</span><span class="t">${fmt(p.bank)} s</span></div>`).join('');
   const solo = !multi;
-  showOv(`<div class="res-e">${solo ? (champ.right >= G.round * .6 ? '🏆' : '⭐') : '🏆'}</div>
+  showOv(`<div class="res-e">${EM(solo && champ.right < G.round * .6 ? '⭐' : '🏆')}</div>
     <h1>${solo ? `¡${esc(champ.name)}: ${champ.right} de ${G.round}!` : `¡Ganó ${esc(champ.av)} ${esc(champ.name)}!`}</h1>
-    ${multi ? `<div class="podium">${order.map(p => `<div class="pod ${cls(p)}"><span class="av">${esc(p.av)}</span><span>${esc(p.name)}</span><span>${fmt(p.bank)} s · ✅${p.right}</span><div class="blk">${['🥇', '🥈', '🥉'][rank.indexOf(p)]}</div></div>`).join('')}</div>` : `<p class="prize">${fmt(champ.bank)} segundos</p>`}
+    ${multi ? `<div class="podium">${order.map(p => `<div class="pod ${cls(p)}"><span class="av">${esc(p.av)}</span><span>${esc(p.name)}</span><span>${fmt(p.bank)} s · ✅${p.right}</span><div class="blk">${EM(['🥇', '🥈', '🥉'][rank.indexOf(p)])}</div></div>`).join('')}</div>` : `<p class="prize">${fmt(champ.bank)} segundos</p>`}
     ${rest ? `<div class="rtab">${rest}</div>` : ''}
     <p class="sub">🪙 ${G.players.map(p => `${esc(p.av)} +${p.coins + (multi && p === champ ? 10 : 0)}`).join(' · ')}</p>
     <div class="row"><button class="big" data-nav data-act="again">🔁 ¡Otra!</button><button class="pill" data-nav data-act="change">⚙️ Cambiar</button><button class="pill" data-nav data-act="quit">🚪 Salir</button>${HUB ? '<button class="pill" data-nav data-act="hub">🏠 Todos los juegos</button>' : ''}</div>
@@ -1076,10 +1221,10 @@ function renderPlayers() {
   $('#gplayers').innerHTML = G.players.map(p => `<div class="gp${T && T.p === p && !T.done ? ' turn' : ''}${p.alive ? '' : ' out'}" data-id="${esc(p.id)}" style="--pc:${p.color}"><span class="av">${esc(p.av)}</span>${esc(p.name)}${p.phone ? ' 📱' : ''} <span class="sc">⏱ ${fmt(p.bank)}</span></div>`).join('');
   $('.gp.turn')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
 }
-function setCard(L, e, name, sub) { $('#rcLetter').textContent = L; $('#rcCat .e').textContent = e; $('#rcCat b').textContent = name; $('#rcCat small').textContent = sub; }
+function setCard(L, e, name, sub) { $('#rcLetter').textContent = L; ponE($('#rcCat .e'), e); $('#rcCat b').textContent = name; $('#rcCat small').textContent = sub; }
 function renderSaid() { $('#saidList').innerHTML = (G?.said || []).map(s => `<span class="sw ok">${esc(s.p.av)} ${esc(s.word)}</span>`).join(''); }
 function setCenter({ av, name, time, color }) {
-  $('#cAv').textContent = av; $('#cName').textContent = name; $('#cTime').textContent = time;
+  ponE($('#cAv'), av); $('#cName').textContent = name; $('#cTime').textContent = time;
   $('#cen').style.setProperty('--pc', color || 'var(--accent)');
   $('#cArc').setAttribute('stroke-dasharray', '100 100'); $('#cArc').classList.remove('warn', 'hot');
   $('#cMic').textContent = ''; $('#cMic').className = '';
@@ -1113,7 +1258,7 @@ function pauseGame() {
 function resumeGame() {
   if (!G || !G.paused) return;
   G.paused = false; hideOv();
-  if (T && !T.done && G.R && !G.R.some(r => r.p === T.p)) { T.speaking = true; renderTurn(); sayThen(`${T.p.name}: ${CAT[G.cat].frase} con la ${LN[G.letter]}.`, beginListen); }
+  if (T && !T.done && G.R && !G.R.some(r => r.p === T.p)) { T.speaking = true; renderTurn(); sayThen(bi(`${T.p.name}: ${fES(G.cat)} con la ${LN[G.letter]}.`, `${T.p.name}: ${fEN(G.cat)} with the letter ${G.letter}.`), beginListen); }
   else later(G.next || nextTurn, 300);
 }
 /* ================= ACCIONES ================= */
@@ -1194,7 +1339,8 @@ document.addEventListener('click', e => {
   if (b.dataset.rate) { S.prefs.rate = +b.dataset.rate; save(); renderOpts(); act('testVoice'); return; }
   if (b.dataset.opt) {
     const k = b.dataset.opt;
-    if (k === 'theme') S.prefs.theme = S.prefs.theme === 'princess' ? 'normal' : 'princess'; else S.prefs[k] = !S.prefs[k];
+    if (k === 'theme') S.prefs.theme = S.prefs.theme === 'princess' ? 'normal' : 'princess'; else if (k === 'music') { S.prefs.music = S.prefs.music === false; } else S.prefs[k] = !S.prefs[k];
+    musica();
     save(); applyPrefs(); renderOpts(); $(`[data-opt="${k}"]`)?.focus();
   }
 });
@@ -1238,7 +1384,7 @@ function startHost() {
       const url = location.origin + '/?c=' + code + (HUB ? '&hub=' + HUB : '');
       try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 1, scalable: true }); } catch {}
       $('#joinCode').textContent = code;
-      if (!matchMedia('(pointer:coarse)').matches || innerWidth > 900 || HUB) $('#joinBox').classList.remove('hidden');
+      if (!matchMedia('(pointer:coarse)').matches || innerWidth > 900 || HUB) { $('#joinBox').classList.remove('hidden'); $('#start').classList.remove('sinqr'); }
     });
     peer.on('error', e => { if (e.type === 'unavailable-id' && tries++ < 6) { peer.destroy(); setTimeout(() => { if (tries > 4 && !HUB) code = String(1000 + rnd(9000)); open(); }, 1200); } });
     peer.on('disconnected', () => setTimeout(() => !peer.destroyed && peer.disconnected && peer.reconnect(), 1500));
@@ -1281,7 +1427,7 @@ function onPad(conn, d) {
 
 /* ================= RED: CELULAR ================= */
 function startPad(c0) {
-  document.body.classList.add('pad');
+  document.body.classList.add('pad'); setTimeout(() => { $('#velo').className = ''; }, 0);
   $$('.screen').forEach(s => s.classList.add('hidden'));
   $('#pad').classList.remove('hidden');
   if (HUB) $('#pHub').classList.remove('hidden');
@@ -1306,7 +1452,7 @@ function startPad(c0) {
     else if (st.screen === 'ov') s.textContent = '🎉 ¡Mirá la pantalla!';
     else s.innerHTML = '🚗 Esperando que arranque el rosco…<br><small>Tu nivel: ' + ['facil', 'medio', 'dificil'].map(l => `<button class="pill${(st.lvl || 'facil') === l ? ' on' : ''}" data-plvl="${l}" style="margin:6px 2px">${LEVELS[l].e} ${LEVELS[l].name}</button>`).join('') + '</small>';
     $('#pLetter').textContent = turn ? turn.letter : '';
-    $('#pEmoji').textContent = turn ? turn.emoji || '' : '';
+    ponE($('#pEmoji'), turn ? turn.emoji || '' : '');
     $('#pClue').textContent = turn ? turn.clue : '';
     $('#pAct').classList.toggle('hidden', !mine);
     $('#pType').classList.toggle('hidden', !(mine && listening && !SR));
@@ -1380,7 +1526,7 @@ function startPad(c0) {
 }
 
 /* ================= ARRANQUE ================= */
-applyPrefs();
+applyPrefs(); PIEL.musica('ruta');
 const padCode = (QS.get('c') || '').replace(/\D/g, '').slice(0, 4);
 if (padCode.length === 4) startPad(padCode);
 else {

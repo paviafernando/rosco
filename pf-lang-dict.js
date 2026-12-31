@@ -1,5 +1,8 @@
 // Rosco viajero — textos en inglés. Las palabras y pistas en inglés están en categorias-en.js.
 window.PFL_DICT = {
+  'Voz grabada · los nombres los dice: {0}': 'Recorded voice · names are read by: {0}', 'Jugar ({0})': 'Play ({0})',
+  '¡Ganó {0}!': '{0} wins!', 'Promedio de todos: {0} s': 'Average: {0} s', 'Fácil · {0}': 'Easy · {0}', 'Medio · {0}': 'Medium · {0}', 'Difícil · {0}': 'Hard · {0}', '{0} con la {1}': '{0} with {1}', '{0} no vale': '{0} doesn\'t count',
+  '{0} le come {1} segundos a {2}.': '{0} eats {1} seconds from {2}.', '{0} le come {1} s a {2}': '{0} eats {1} s from {2}', 'Ronda para {0}.': 'Round goes to {0}.', '{0}, y {1} segundos a {2}': '{0}, and {1} seconds from {2}', 'Letras difíciles (K Ñ Q W X Y)': 'Hard letters (K Ñ Q W X Y)', 'Música': 'Music',
   'Rosco viajero': 'Road Trip Rosco', 'Todos los juegos': 'All games', 'Opciones': 'Options', 'Nombre': 'Name', 'Pausa': 'Pause', 'Pantalla completa': 'Full screen',
   'Escribí la palabra': 'Type the word', 'Sale una letra y una categoría: ¡cada uno dice una palabra, con la voz!': 'A letter and a category come up: everyone says a word out loud!',
   '¿Quién juega?': 'Who\'s playing?', 'Jugar': 'Play', 'Cada uno puede contestar desde su celu: escaneá el código': 'Everyone can answer from their phone: scan the code',
